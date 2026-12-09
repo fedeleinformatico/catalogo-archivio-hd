@@ -21,3 +21,6 @@ __pycache__/
 
 # Appunti personali sul metodo di lavoro, non documentazione del progetto
 PROMPT_INIZIALE.md
+
+# Output temporaneo di Playwright (schermate di prova)
+.playwright-mcp/

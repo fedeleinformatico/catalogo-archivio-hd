@@ -12,6 +12,10 @@ dischi sta un progetto e quali materiali sono copiati due volte.
 - **Sola lettura sui dischi**: non scrive, non sposta e non cancella nulla sugli HD.
 - **Funziona anche a dischi scollegati**: la pagina legge i JSON salvati.
 
+![Vista Dischi: riempimento di ogni HD, arancione oltre il 90%](docs/dischi.png)
+
+*Le schermate usano dati inventati.*
+
 ## Uso
 
 ```bash
@@ -25,6 +29,8 @@ Su Mac si può avviare con un doppio clic su `Avvia Catalogo.command`.
 
 La pagina ha cinque viste: **Dischi** (riempimento, cartelle fino al 3° livello), **Sfoglia**,
 **Cerca**, **Doppioni** (stesso nome e stessa dimensione su dischi diversi) ed **export CSV**.
+
+![Vista Doppioni: progetti copiati su due dischi e spazio recuperabile](docs/doppioni.png)
 
 ### Scelte di progetto
 - **Niente hash dei file**: su terabyte di HDD richiederebbe ore o giorni. I doppioni si trovano per
@@ -51,6 +57,8 @@ python3 archivio.py pi --porta 8766 --dati /percorso/dati
 
 Pensata per un Raspberry Pi: il catalogo sta sempre acceso in rete, ma **il server non vede mai il
 contenuto**. Tutta la crittografia avviene nel browser (Web Crypto).
+
+![Schermata di blocco: il catalogo si apre con l'impronta](docs/impronta.png)
 
 ### Come funziona la cifratura
 - Una chiave casuale **K** (256 bit) cifra il catalogo con AES-256-GCM (compresso con gzip prima).
