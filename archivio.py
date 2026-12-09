@@ -368,7 +368,8 @@ def pi_server(port=8766, dati=None):
     mai né la chiave né il catalogo in chiaro. Ascolta solo su 127.0.0.1, perché
     dall'esterno si deve passare da un proxy HTTPS dentro una rete privata (es. `tailscale serve`,
     una VPN, un reverse proxy con certificato): le passkey vogliono l'HTTPS, e il catalogo
-    non va esposto su Internet pubblico."""
+    non va esposto su Internet pubblico. Con Tailscale usare `serve`, non `funnel`: il Funnel
+    lo pubblica su Internet."""
     import hashlib, hmac, re, threading
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
     dati = os.path.abspath(dati or os.path.join(HERE, 'dati'))
