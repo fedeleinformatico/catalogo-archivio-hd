@@ -366,7 +366,9 @@ def render_pi():
 def pi_server(port=8766, dati=None):
     """Server per il Raspberry. Conserva solo dati cifrati nel browser: qui non arriva
     mai né la chiave né il catalogo in chiaro. Ascolta solo su 127.0.0.1, perché
-    dall'esterno si deve passare da `tailscale serve` (solo tailnet, mai dal Funnel)."""
+    dall'esterno si deve passare da un proxy HTTPS dentro una rete privata (es. `tailscale serve`,
+    una VPN, un reverse proxy con certificato): le passkey vogliono l'HTTPS, e il catalogo
+    non va esposto su Internet pubblico."""
     import hashlib, hmac, re, threading
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
     dati = os.path.abspath(dati or os.path.join(HERE, 'dati'))
@@ -855,7 +857,7 @@ async function invita(){
  <p>Mandagli questo link. Vale <b>una sola volta</b>, fino al ${data(scade)}:</p>
  <p style="font:13px ui-monospace,monospace;word-break:break-all;background:var(--bg);padding:10px;border-radius:8px;user-select:all">${escH(link)}</p>
  <p class="mut">Oppure il codice, da scrivere in "Ho un codice d'invito": <b style="font-family:ui-monospace,monospace">${codice}</b><br>
- Deve essere collegato a Tailscale e usare Chrome. Mandalo su un canale privato: chi lo apre per primo entra al suo posto.</p>
+ Deve poter raggiungere questo server e usare un browser con passkey PRF (es. Chrome). Mandalo su un canale privato: chi lo apre per primo entra al suo posto.</p>
  <p><button id="copialink" class="on">Copia link</button> <button data-chiudi>Chiudi</button></p>`);
  $('#copialink').onclick=()=>navigator.clipboard.writeText(link).then(()=>$('#copialink').textContent='Copiato')}
 
