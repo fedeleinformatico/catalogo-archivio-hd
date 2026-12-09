@@ -1,0 +1,23 @@
+# Cataloghi dei dischi: contengono nomi di clienti e progetti, restano solo in locale
+catalogo/
+catalogo.html
+
+# App compilate (PyInstaller): si rigenerano, non vanno nel repo
+dist/
+build/
+*.spec
+
+# Note interne: indirizzi del Raspberry, tailnet, host ssh
+CLAUDE.md
+
+# Credenziali e config locali
+.env
+.catalogo-hd.json
+
+# Cache e file di sistema
+__pycache__/
+*.pyc
+.DS_Store
+
+# Appunti personali sul metodo di lavoro, non documentazione del progetto
+PROMPT_INIZIALE.md
